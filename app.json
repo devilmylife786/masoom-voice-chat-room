@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "masoom-voice-chat-room",
+    "slug": "masoom-voice-chat-room",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.devilmiylife.masoomvoicechatroom"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "123e4567-e89b-12d3-a456-426614174000"
+      }
+    }
+  }
+}
+
