@@ -1,0 +1,29 @@
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useColors } from '@/hooks/useColors';
+import { Feather } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { useRooms } from '@/context/RoomContext';
+import * as Haptics from 'expo-haptics';
+
+export default function HomeScreen() {
+  const colors = useColors();
+  const insets = useSafeAreaInsets();
+  const { rooms } = useRooms();
+  const [tab, setTab] = React.useState('Hot');
+  return (
+    <ScrollView style={[styles.container, { backgroundColor: colors.background }]} contentContainerStyle={{ paddingTop: insets.top + 12, paddingBottom: 110 }} showsVerticalScrollIndicator={false}>
+      <View style={styles.header}><View><Text style={[styles.brand, { color: colors.text }]}>Masoom</Text><Text style={[styles.subtitle, { color: colors.mutedForeground }]}>Live rooms for every mood</Text></View><TouchableOpacity style={styles.headerIcon} onPress={() => router.push('/settings')}><Feather name="bell" size={20} color={colors.text} /></TouchableOpacity></View>
+      <View style={[styles.hero, { backgroundColor: colors.card, borderColor: colors.border }]}><View><Text style={[styles.heroEyebrow, { color: colors.primary }]}>LIVE NOW</Text><Text style={[styles.heroTitle, { color: colors.text }]}>Find your people.</Text><Text style={[styles.heroCopy, { color: colors.mutedForeground }]}>Join a voice room and be heard.</Text></View><TouchableOpacity style={[styles.heroButton, { backgroundColor: colors.primary }]} onPress={() => router.push('/quick-match')}><Feather name="radio" size={18} color="#fff" /><Text style={styles.buttonText}>Quick match</Text></TouchableOpacity></View>
+      <View style={styles.tabs}>{['Hot', 'Trending', 'New'].map((item) => <TouchableOpacity key={item} onPress={() => setTab(item)} style={[styles.tab, tab === item && { borderBottomColor: colors.primary }]}><Text style={{ color: tab === item ? colors.text : colors.mutedForeground, fontWeight: '700' }}>{item}</Text></TouchableOpacity>)}</View>
+      <View style={styles.sectionTitle}><Text style={[styles.sectionText, { color: colors.text }]}>{tab} rooms</Text><TouchableOpacity onPress={() => router.push('/create-room')}><Feather name="plus-circle" size={22} color={colors.primary} /></TouchableOpacity></View>
+      {rooms.length === 0 ? <TouchableOpacity style={[styles.emptyCard, { backgroundColor: colors.card }]} onPress={() => router.push('/create-room')}><Feather name="mic" size={28} color={colors.primary} /><Text style={[styles.emptyTitle, { color: colors.text }]}>Create the first room</Text><Text style={{ color: colors.mutedForeground }}>Start a conversation in Masoom</Text></TouchableOpacity> : rooms.map((room, index) => <TouchableOpacity key={room.id} style={[styles.roomCard, { backgroundColor: colors.card, borderColor: colors.border }]} onPress={() => router.push({ pathname: '/room/[id]', params: { id: room.id } })}><View style={[styles.roomAvatar, { backgroundColor: index % 2 ? colors.secondary : colors.primary }]}><Feather name="mic" size={20} color="#fff" /></View><View style={{ flex: 1 }}><Text style={[styles.roomName, { color: colors.text }]} numberOfLines={1}>{room.name}</Text><Text style={{ color: colors.mutedForeground }} numberOfLines={1}>{room.description || 'Open voice conversation'}</Text><View style={styles.meta}><Feather name="users" size={12} color={colors.mutedForeground} /><Text style={{ color: colors.mutedForeground, fontSize: 12 }}>{room.members} listeners</Text><Text style={{ color: colors.primary, fontSize: 12 }}>● LIVE</Text></View></View><Feather name="chevron-right" size={18} color={colors.mutedForeground} /></TouchableOpacity>)}
+      <TouchableOpacity style={[styles.createButton, { backgroundColor: colors.secondary }]} onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); router.push('/create-room'); }}><Feather name="plus" size={18} color="#fff" /><Text style={styles.buttonText}>Create room</Text></TouchableOpacity>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, paddingHorizontal: 16 }, header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }, brand: { fontSize: 28, fontWeight: '900', letterSpacing: 1 }, subtitle: { marginTop: 3 }, headerIcon: { padding: 12, borderRadius: 20, backgroundColor: '#2a0d50' }, hero: { borderWidth: 1, borderRadius: 24, padding: 20, gap: 18 }, heroEyebrow: { fontSize: 11, letterSpacing: 2, fontWeight: '800' }, heroTitle: { fontSize: 25, fontWeight: '900', marginTop: 6 }, heroCopy: { marginTop: 5 }, heroButton: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 22, paddingHorizontal: 16, paddingVertical: 11 }, buttonText: { color: '#fff', fontWeight: '800' }, tabs: { flexDirection: 'row', gap: 26, marginTop: 22, borderBottomWidth: 1, borderBottomColor: '#2a0d50' }, tab: { paddingBottom: 10, borderBottomWidth: 2, borderBottomColor: 'transparent' }, sectionTitle: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 22, marginBottom: 10 }, sectionText: { fontSize: 18, fontWeight: '800' }, emptyCard: { borderRadius: 20, padding: 24, alignItems: 'center', gap: 8 }, emptyTitle: { fontWeight: '800', fontSize: 16 }, roomCard: { borderWidth: 1, borderRadius: 18, padding: 13, flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 }, roomAvatar: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' }, roomName: { fontSize: 16, fontWeight: '800', marginBottom: 4 }, meta: { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 7 }, createButton: { marginTop: 10, borderRadius: 24, padding: 14, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8 },
+});

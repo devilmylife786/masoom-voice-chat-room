@@ -1,0 +1,23 @@
+kind = "mobile"
+previewPath = "/"
+title = "Room Chat App"
+version = "1.0.0"
+id = "artifacts/room-chat-app"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 18594
+
+[services.development]
+run = "pnpm --filter @workspace/room-chat-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/room-chat-app", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/room-chat-app", "run", "serve" ]
+
+[services.env]
+PORT = "18594"
+BASE_PATH = "/"
