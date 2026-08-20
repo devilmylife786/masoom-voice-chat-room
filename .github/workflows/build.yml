@@ -3,33 +3,26 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
-    workflow_dispatch:
-    
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v3
+      - name: Checkout Code
+        uses: actions/checkout@v3
 
-    - name: Set up JDK 17
-      uses: actions/setup-java@v3
-      with:
-        distribution: 'temurin'
-        java-version: '17'
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: 18
+      - name: Install EAS CLI
+        run: npm install -g eas-cli
 
-    - name: Install Dependencies
-      run: npm install
-
-    - name: Build Web App
-      run: npm run build --if-present
-
-    - name: List files to check structure
-      run: ls -la
-      
+      - name: Build APK on Expo
+        run: eas build --platform android --profile preview --non-interactive
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          
